@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Online Store</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+    <h1>Online Store</h1>
+    <span id="who">Gäst</span>
+    <button id="logout" class="secondary" hidden>Logga ut</button>
+</header>
+
+<nav id="nav"></nav>
+
+<p id="message" role="status" hidden></p>
+
+<main>
+    <!-- ===================== Gäst ===================== -->
+    <section id="products" data-title="Alla produkter" data-for="all">
+        <h2>Alla produkter</h2>
+        <p class="hint">Pris = dagens pris efter rabatt.</p>
+        <div class="table"></div>
+    </section>
+
+    <section id="search" data-title="Sök" data-for="all">
+        <h2>Sök produkt</h2>
+        <p class="hint">Fyll i ett eller flera fält. Namn och leverantör: en del av ordet räcker.</p>
+        <form id="search-form" class="row">
+            <label>Produktkod <input name="code" type="number" min="1"></label>
+            <label>Namn <input name="name" placeholder="t.ex. vin"></label>
+            <label>Leverantör <input name="supplier" placeholder="t.ex. brygge"></label>
+            <label>Lägsta pris <input name="min" type="number" min="0" step="0.01"></label>
+            <label>Högsta pris <input name="max" type="number" min="0" step="0.01"></label>
+            <button>Sök</button>
+        </form>
+        <div class="table"></div>
+    </section>
+
+    <section id="discounted" data-title="Rabatter idag" data-for="all">
+        <h2>Rabatterade produkter idag</h2>
+        <p class="hint">Gäller flera rabatter samtidigt används den högsta.</p>
+        <div class="table"></div>
+    </section>
+
+    <section id="login" data-title="Logga in" data-for="guest">
+        <h2>Logga in</h2>
+        <form id="login-form" class="stack">
+            <label>E-post <input name="email" type="email" required autocomplete="username"></label>
+            <label>Lösenord <input name="password" type="password" required autocomplete="current-password"></label>
+            <button>Logga in</button>
+        </form>
+        <p class="hint">Testkonton: admin@shop.se / admin123, anna@mail.se / anna123</p>
+    </section>
+
+    <section id="register" data-title="Registrera" data-for="guest">
+        <h2>Registrera ny kund</h2>
+        <form id="register-form" class="stack">
+            <label>E-post <input name="email" type="email" required placeholder="namn@mail.se"></label>
+            <label>Lösenord (minst 4 tecken) <input name="password" type="password" required minlength="4"></label>
+            <label>Förnamn <input name="f_name" required></label>
+            <label>Efternamn <input name="l_name" required></label>
+            <label>Gatuadress <input name="address" required></label>
+            <label>Stad <input name="city" required></label>
+            <label>Land <input name="country" required value="Sverige"></label>
+            <label>Telefonnummer <input name="phone" required placeholder="0701234567"></label>
+            <button>Registrera</button>
+        </form>
+    </section>
+
+    <!-- ===================== Kund ===================== -->
+    <section id="cart" data-title="Varukorg" data-for="customer">
+        <h2>Varukorg</h2>
+        <form id="cart-form" class="row">
+            <label>Produktkod <input name="code" type="number" min="1" required></label>
+            <label>Antal <input name="amount" type="number" min="1" value="1" required></label>
+            <button>Lägg i varukorgen</button>
+        </form>
+        <div class="table"></div>
+        <p id="cart-total" class="total"></p>
+        <div class="row">
+            <button id="checkout">Betala</button>
+            <button id="empty-cart" class="secondary">Töm varukorgen</button>
+        </div>
+    </section>
+
+    <section id="orders" data-title="Mina ordrar" data-for="customer">
+        <h2>Mina ordrar</h2>
+        <p class="hint">Klicka på en order för att se raderna. Bara obekräftade ordrar kan tas bort.</p>
+        <div class="table"></div>
+        <div id="order-items"></div>
+    </section>
+
+    <!-- ===================== Admin ===================== -->
+    <section id="suppliers" data-title="Leverantörer" data-for="admin">
+        <h2>Leverantörer</h2>
+        <form id="supplier-form" class="row">
+            <label>Namn <input name="name" required></label>
+            <label>Telefon <input name="phone" required placeholder="040-123456"></label>
+            <label>Adress <input name="address" required></label>
+            <button>Lägg till leverantör</button>
+        </form>
+        <div class="table"></div>
+    </section>
+
+    <section id="inventory" data-title="Produkter & lager" data-for="admin">
+        <h2>Lägg till produkt</h2>
+        <p class="hint">Finns produkttypen redan (t.ex. Vodka) används den, annars skapas den.</p>
+        <form id="product-form" class="row">
+            <label>Produktkod <input name="code" type="number" min="1" required></label>
+            <label>Namn <input name="name" required></label>
+            <label>Leverantör <select name="supplierId" required></select></label>
+            <label>Baspris (kr) <input name="basePrice" type="number" min="0" step="0.01" required></label>
+            <label>Antal <input name="quantity" type="number" min="0" required></label>
+            <button>Lägg till</button>
+        </form>
+        <h2>Ändra lagersaldo</h2>
+        <form id="stock-form" class="row">
+            <label>Produktkod <input name="code" type="number" min="1" required></label>
+            <label>Ändring (+/−) <input name="change" type="number" required placeholder="10 eller -5"></label>
+            <button>Ändra</button>
+        </form>
+        <h2>Ta bort produkt</h2>
+        <form id="delete-form" class="row">
+            <label>Produktkod <input name="code" type="number" min="1" required></label>
+            <button class="danger">Ta bort</button>
+        </form>
+        <p class="hint">En produkt som har sålts kan inte tas bort.</p>
+        <h2>Alla produkter</h2>
+        <div class="table"></div>
+    </section>
+
+    <section id="discounts" data-title="Rabatter" data-for="admin">
+        <h2>Lägg till rabattkod</h2>
+        <form id="code-form" class="row">
+            <label>Kod <input name="code" required placeholder="SOMMAR"></label>
+            <label>Anledning <input name="reason" required placeholder="Sommarrea"></label>
+            <button>Lägg till</button>
+        </form>
+        <h2>Ge produkter rabatt</h2>
+        <form id="period-form" class="stack">
+            <div class="row">
+                <label>Rabattkod <select name="discountId" required></select></label>
+                <label>Procent <input name="percent" type="number" min="0.01" max="100" step="0.01" required></label>
+                <label>Från och med <input name="start" type="date" required></label>
+                <label>Till och med <input name="end" type="date" required></label>
+            </div>
+            <fieldset><legend>Produkttyper</legend><div id="type-boxes" class="row"></div></fieldset>
+            <button>Spara rabatt</button>
+        </form>
+        <h2>Rabatthistorik</h2>
+        <form id="history-form" class="row">
+            <label>Produktkod (tomt = alla) <input name="code" type="number" min="1"></label>
+            <button>Visa</button>
+        </form>
+        <div class="table"></div>
+    </section>
+
+    <section id="pending" data-title="Obekräftade ordrar" data-for="admin">
+        <h2>Obekräftade ordrar</h2>
+        <div class="table"></div>
+    </section>
+
+    <section id="top" data-title="Mest sålda" data-for="admin">
+        <h2>Mest beställda produkt per månad</h2>
+        <p class="hint">Vid lika antal visas alla som delar förstaplatsen.</p>
+        <div class="table"></div>
+    </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

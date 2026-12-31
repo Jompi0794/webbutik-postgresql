@@ -1,0 +1,16 @@
+{
+  "name": "online-store",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "web": "node web/server.js",
+    "db:reset": "node scripts/reset-db.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "pg": "^8.20.0",
+    "readline-sync": "^1.4.10"
+  }
+}
